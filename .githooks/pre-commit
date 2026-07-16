@@ -1,0 +1,31 @@
+#!/bin/sh
+# Blocks commits that would leak secrets. Enable once with:
+#   git config core.hooksPath .githooks
+#
+# Catches: a real Anthropic key (sk-ant-<chars>), a real OpenAI key (sk-<chars>),
+# and any attempt to commit a .env file. Placeholders like "sk-ant-..." pass.
+
+fail=0
+
+# 1. Never allow a .env file into a commit.
+if git diff --cached --name-only | grep -qE '(^|/)\.env$'; then
+    echo "❌ Refusing to commit a .env file. It is meant to stay local (see .gitignore)."
+    fail=1
+fi
+
+# 2. Scan staged content for real-looking API keys.
+staged=$(git diff --cached -U0 | grep '^+' | grep -v '^+++')
+if printf '%s' "$staged" | grep -qE 'sk-ant-[A-Za-z0-9_-]{10,}'; then
+    echo "❌ A real Anthropic API key (sk-ant-...) is staged. Remove it and use an env var."
+    fail=1
+fi
+if printf '%s' "$staged" | grep -qE 'sk-[A-Za-z0-9]{20,}'; then
+    echo "❌ A real OpenAI-style API key is staged. Remove it and use an env var."
+    fail=1
+fi
+
+if [ "$fail" -ne 0 ]; then
+    echo "Commit aborted. If this is a false positive, review the diff carefully first."
+    exit 1
+fi
+exit 0

@@ -1,0 +1,14 @@
+Senior AI Engineer (Remote, EU)
+
+We're a fast-growing eyewear-tech company looking for a Senior AI Engineer to
+join our platform team. Full-time, fully remote within the EU.
+
+Salary: €70,000 – €95,000 depending on experience.
+
+What you'll need:
+- 4+ years building production Python services
+- Hands-on experience with LLM APIs and RAG systems
+- Solid grasp of FastAPI and vector databases
+- Experience deploying to cloud (AWS or GCP)
+
+Nice to have: prior work on multi-agent systems.

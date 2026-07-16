@@ -21,6 +21,8 @@ Provider: **Anthropic Claude** (tool-use forced schema). Language: English.
 - [ ] Add ANTHROPIC_API_KEY and run end-to-end
 - [x] Deploy prep for Hugging Face Spaces (README frontmatter + DEPLOY_HF.md)
 - [ ] Create the Space, add secret, `git push space main` (see DEPLOY_HF.md)
+- [x] Security: secret-scanning pre-commit hook + audit (no keys exposed)
+- [ ] Create GitHub repo and `git push -u origin main` (see GITHUB.md)
 - [ ] Record 2-min Loom walkthrough
 
 ## Review

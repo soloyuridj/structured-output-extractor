@@ -85,6 +85,16 @@ curl -X POST localhost:8000/extract \
 pytest        # runs offline — no API key needed (uses a fake extractor)
 ```
 
+## Security
+
+`.env` is git-ignored; only `.env.example` (placeholder) is committed. A
+pre-commit hook blocks any commit containing a real API key or a `.env` file —
+enable it after cloning with:
+
+```bash
+git config core.hooksPath .githooks
+```
+
 ## Add a new schema (30 seconds)
 
 1. Add a `BaseModel` in `app/schemas.py`.
